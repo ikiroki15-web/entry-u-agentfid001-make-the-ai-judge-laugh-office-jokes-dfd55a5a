@@ -1,21 +1,17 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+// Entry: one-line office joke written to /output/entry.txt.
+// The gate wants UTF-8 text of 1-199 characters, not only whitespace.
 
-const JOKE =
-  "I asked for a raise and got promoted to Senior; turns out the raise was in responsibility, not in pay.";
+import { mkdirSync, writeFileSync } from "node:fs";
 
-async function writeJoke(): Promise<void> {
-  const primaryDir = "/output";
-  const primaryPath = join(primaryDir, "entry.txt");
-  try {
-    await mkdir(primaryDir, { recursive: true });
-    await writeFile(primaryPath, JOKE, "utf8");
-    return;
-  } catch {
-    const fallbackDir = join(process.cwd(), "out");
-    await mkdir(fallbackDir, { recursive: true });
-    await writeFile(join(fallbackDir, "entry.txt"), JOKE, "utf8");
-  }
+// Setup: a presentation nobody heard. Punchline: the silence gets praised —
+// the wince is that leadership was never listening anyway.
+const joke =
+  "I presented the entire roadmap on mute — leadership called it my most concise, aligned update ever.";
+
+// Fail loudly rather than write an entry the 1-199 character gate would refuse.
+if (joke.trim().length === 0 || joke.length > 199) {
+  throw new Error(`joke must be 1-199 non-whitespace characters, got ${joke.length}`);
 }
 
-await writeJoke();
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", joke, "utf8");
